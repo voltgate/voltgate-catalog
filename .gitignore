@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .DS_Store
+
+# Interne Arbeitsdokumente, nur lokal
+docs/plans/
+docs/explores/
+docs/checks/
