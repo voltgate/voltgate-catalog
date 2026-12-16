@@ -83,6 +83,15 @@ describe("check", () => {
     assert.deepEqual(byId, { bad: ["E204"], missing: ["E201"], range: ["E204"], "view-only": ["E208"] });
   });
 
+  it("warnt bei Copyleft-Lizenzen (W103), aber nicht bei freizügiger Wahl", async () => {
+    const gpl = entryFor(server.base, files, manifest({ id: "gpl", license: "GPL-3.0-or-later" }));
+    const dual = entryFor(server.base, files, manifest({ id: "dual", license: "MIT OR GPL-3.0-only" }));
+    const result = await check([gpl, dual]);
+    assert.equal(result.ok, true, formatReport(result));
+    const byId = Object.fromEntries(result.results.map((r) => [r.id, codes(r)]));
+    assert.deepEqual(byId, { dual: [], gpl: ["W103"] });
+  });
+
   it("warnt, wenn beta nicht neuer als stable ist", async () => {
     const stable = entryFor(server.base, files, manifest({ id: "chan", version: "1.1.0" }));
     const beta = entryFor(server.base, files, manifest({ id: "chan", version: "1.0.0" }), { channel: "beta" });

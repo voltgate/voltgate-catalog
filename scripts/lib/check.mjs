@@ -14,7 +14,7 @@ import {
 } from "@voltgate/sdk/internal";
 import { fetchBytes, verifySha256 } from "@voltgate/sdk/internal/node";
 import { strFromU8, unzipSync } from "fflate";
-import { nonOsiLicenses } from "./licenses.mjs";
+import { isPermissive, nonOsiLicenses } from "./licenses.mjs";
 
 export const MAX_ZIP_BYTES = 20 * 1024 * 1024;
 const MAX_FILES = 1000;
@@ -75,12 +75,24 @@ function checkEntryFields(entry, report, options) {
   if (entry.file !== `${entry.id}.yaml`) report.error("E101", `Datei muss ${entry.id}.yaml heißen`);
   if (!TIERS.includes(entry.tier)) report.error("E101", `tier muss official oder community sein`);
   if (!isUrl(entry.homepage, options)) report.error("E101", "homepage muss eine https-URL sein");
-  const license = typeof entry.license === "string" ? entry.license : "";
-  const bad = nonOsiLicenses(license);
-  if (bad.length > 0) report.error("E102", `Lizenz nicht OSI-anerkannt: ${bad.join(", ")}`);
+  checkLicense(entry.license, report);
   const channels = Object.keys(entry.channels ?? {});
   if (channels.length === 0 || channels.some((c) => !CHANNELS.includes(c))) {
     report.error("E101", "channels braucht stable und/oder beta, sonst nichts");
+  }
+}
+
+/**
+ * OSI-Lizenz ist Pflicht (E102). Copyleft ist erlaubt, wird aber gemeldet (W103): Code daraus kann
+ * nur mit Zustimmung der Urheber in den Apache-2.0-Core übernommen werden.
+ */
+function checkLicense(value, report) {
+  const license = typeof value === "string" ? value : "";
+  const bad = nonOsiLicenses(license);
+  if (bad.length > 0) {
+    report.error("E102", `Lizenz nicht OSI-anerkannt: ${bad.join(", ")}`);
+  } else if (!isPermissive(license)) {
+    report.warning("W103", `Lizenz ${license} ist nicht freizügig; Übernahme in den Core nur mit Zustimmung`);
   }
 }
 
