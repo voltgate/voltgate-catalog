@@ -1,0 +1,9 @@
+id: goe
+tier: official
+homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/goe
+license: Apache-2.0
+channels:
+  stable:
+    version: 1.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/goe-v1.0.0/goe-1.0.0.zip
+    sha256: 29f7d6a340e3573f78d1816278799aef6508a31750feae22ad2ccdaeec4e01e3

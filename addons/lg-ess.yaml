@@ -1,0 +1,9 @@
+id: lg-ess
+tier: official
+homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/lg-ess
+license: Apache-2.0
+channels:
+  stable:
+    version: 1.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v1.0.0/lg-ess-1.0.0.zip
+    sha256: 610fdf16ee188734845adf01cdc4280e48ae2a1b9b87a15672e3373f5b603d34

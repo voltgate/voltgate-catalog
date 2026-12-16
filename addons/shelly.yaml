@@ -1,0 +1,9 @@
+id: shelly
+tier: official
+homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/shelly
+license: Apache-2.0
+channels:
+  stable:
+    version: 1.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/shelly-v1.0.0/shelly-1.0.0.zip
+    sha256: 1bead16978b5346d7344d87c04c2350fafc95f8b0ce705d5cd4615df9f107cd4

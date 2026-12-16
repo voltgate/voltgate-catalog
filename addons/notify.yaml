@@ -1,0 +1,9 @@
+id: notify
+tier: official
+homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/notify
+license: Apache-2.0
+channels:
+  stable:
+    version: 1.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v1.0.0/notify-1.0.0.zip
+    sha256: 00f76e67f97e4cae071dc0beff4b3307984574c2132894a4e7b0d567ddf9b655

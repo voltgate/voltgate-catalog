@@ -1,0 +1,9 @@
+id: evcc-import
+tier: official
+homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/evcc-import
+license: Apache-2.0
+channels:
+  stable:
+    version: 1.0.1
+    url: https://github.com/voltgate/voltgate-addons/releases/download/evcc-import-v1.0.1/evcc-import-1.0.1.zip
+    sha256: 812813ece07ccd4df791de18980859eaa24b90d9aa334b2d2f187b35dc531b69

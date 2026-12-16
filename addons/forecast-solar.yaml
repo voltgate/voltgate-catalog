@@ -1,0 +1,9 @@
+id: forecast-solar
+tier: official
+homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/forecast-solar
+license: Apache-2.0
+channels:
+  stable:
+    version: 1.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.0.0/forecast-solar-1.0.0.zip
+    sha256: 7e2169d738d0d8e68e6ab63aa385d157ec468edb57dd6a19c295002b97e5409d

@@ -1,0 +1,9 @@
+id: tibber
+tier: official
+homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
+license: Apache-2.0
+channels:
+  stable:
+    version: 1.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v1.0.0/tibber-1.0.0.zip
+    sha256: 838c9e0705e28b407d439b5f9a6adba3d52c17495c0f4918f2297cbaa5629b21

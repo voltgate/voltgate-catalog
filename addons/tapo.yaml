@@ -1,0 +1,9 @@
+id: tapo
+tier: official
+homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tapo
+license: Apache-2.0
+channels:
+  stable:
+    version: 1.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tapo-v1.0.0/tapo-1.0.0.zip
+    sha256: db2c785c3867e1f7fd550fd25e260749b369f6a675285909a8e8094754e974c1
