@@ -11,7 +11,7 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "build-index": "node scripts/build-index.mjs",
-    "sdk:pack": "npm pack ../voltgate/packages/sdk --pack-destination vendor",
+    "sdk:pack": "node scripts/sdk-pack.mjs",
     "test": "node --test test/"
   },
   "dependencies": {

@@ -28,7 +28,8 @@ Katalog-Schlüssel, der in voltgate fest eingetragen ist (`OFFICIAL_CATALOG_KEY`
 - `scripts/check.mjs` – prüft alle Einträge und gibt einen Bericht aus (Exit-Code 1 bei Fehlern).
 - `scripts/build-index.mjs` – baut `dist/index.json` und signiert ihn nach `dist/index.json.minisig`.
 - `vendor/voltgate-sdk-*.tgz` – `@voltgate/sdk` als lokaler Tarball, bis das Paket auf npm liegt
-  (`npm run sdk:pack` erzeugt ihn aus `../voltgate/packages/sdk`, vorher dort `npm run build`).
+  (`npm run sdk:pack` packt ihn mit `scripts/pack-packages.mjs` aus `../voltgate` wie für npm und
+  installiert ihn; vorher dort `npm run build`).
 
 ## Index-Format
 
