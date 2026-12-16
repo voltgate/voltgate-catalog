@@ -1,0 +1,53 @@
+# Prüfung bei Pull Requests; auf main Prüfung, signierter Index (Freigabe in `signing`) und Pages
+name: catalog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    environment: signing
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - run: npm ci
+      - name: minisign installieren
+        run: sudo apt-get update && sudo apt-get install -y minisign
+      - name: Index bauen und signieren
+        env:
+          CATALOG_KEY: ${{ secrets.VOLTGATE_CATALOG_KEY }}
+          CATALOG_KEY_PASSWORD: ${{ secrets.VOLTGATE_CATALOG_KEY_PASSWORD }}
+        run: |
+          umask 077
+          printf '%s\n' "$CATALOG_KEY" > "$RUNNER_TEMP/catalog.key"
+          printf '%s\n' "$CATALOG_KEY_PASSWORD" | VOLTGATE_CATALOG_KEY="$RUNNER_TEMP/catalog.key" npm run build-index
+          rm -f "$RUNNER_TEMP/catalog.key"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+{
+  "name": "voltgate-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Signed addon catalog for voltgate",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build-index": "node scripts/build-index.mjs",
+    "sdk:pack": "npm pack ../voltgate/packages/sdk --pack-destination vendor",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@voltgate/sdk": "file:vendor/voltgate-sdk-0.1.0.tgz",
+    "fflate": "^0.8.4",
+    "yaml": "^2.9.1"
+  }
+}
