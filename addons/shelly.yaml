@@ -4,6 +4,16 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/shelly
 license: Apache-2.0
 channels:
   stable:
-    version: 1.0.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/shelly-v1.0.0/shelly-1.0.0.zip
-    sha256: 1bead16978b5346d7344d87c04c2350fafc95f8b0ce705d5cd4615df9f107cd4
+    version: 2.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/shelly-v2.0.0/shelly-2.0.0.zip
+    sha256: 8565d480a4e4a3f2a9684370b1190dc33c5adb8a7efde6b109e455d72c60bb9e
+    published: 2026-12-18
+    notes: >-
+      - Ein Gerätetyp „Shelly“ für Steckdosen, Relais und Zähler; was das Gerät
+      kann, erkennt der
+        Verbindungstest, samt Modell (z. B. „Shelly Plug S G3“) und Zahl der Kanäle. Ein Kanal, den das
+        Gerät nicht hat, wird beim Test gemeldet
+      - Bestehende „Shelly-Zähler“ werden beim Update übernommen und messen
+      weiter wie bisher
+
+      - Braucht voltgate 0.10.0

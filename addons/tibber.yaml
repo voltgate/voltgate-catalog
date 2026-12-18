@@ -4,6 +4,19 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
 license: Apache-2.0
 channels:
   stable:
-    version: 1.0.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v1.0.1/tibber-1.0.1.zip
-    sha256: a1534479ff3a636d0c54fda8140fc044e3da86a536fdc6ec521a8f81911247f9
+    version: 2.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.0.0/tibber-2.0.0.zip
+    sha256: 5510405413e2e8f1affeabf8883bc1a5d4507aecea40e0b102e35789f8e60f89
+    published: 2026-12-18
+    notes: >-
+      - Ein Gerätetyp „Tibber Pulse“ für beide Zugänge: Unter „Verbindung“
+      wählst du die Bridge im
+        Heimnetz (empfohlen) oder die Tibber-Cloud; das Formular zeigt nur die Felder dazu. Der Test
+        erkennt den Pulse als Netzzähler und zeigt das Modell
+      - Bestehende Geräte „Tibber Pulse (Cloud)“ und „Tibber Pulse (lokal)“
+      werden beim Update übernommen
+
+      - Über die Cloud gilt ein Wert jetzt nach 30 s statt nach 60 s als
+      veraltet, wie über die Bridge
+
+      - Braucht voltgate 0.10.0

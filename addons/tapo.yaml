@@ -4,6 +4,13 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tapo
 license: Apache-2.0
 channels:
   stable:
-    version: 1.0.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tapo-v1.0.0/tapo-1.0.0.zip
-    sha256: db2c785c3867e1f7fd550fd25e260749b369f6a675285909a8e8094754e974c1
+    version: 1.1.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tapo-v1.1.0/tapo-1.1.0.zip
+    sha256: 688e59eb6d541b89b8da316671f99615cc961814c85324a3dc0f243b715c1eb0
+    published: 2026-12-18
+    notes: >-
+      - Der Verbindungstest erkennt, ob die Steckdose misst (P110/P115) oder nur
+      schaltet (P100/P105), und
+        zeigt das Modell, z. B. „Tapo P110“, in Liste und Detail. Ohne Messung fragt das Addon keine
+        Leistung mehr ab
+      - Braucht voltgate 0.10.0
