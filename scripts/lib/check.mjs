@@ -1,6 +1,6 @@
 // Prüfung der Katalog-Einträge nach dem Vorbild des ioBroker-repocheckers: je Eintrag und Kanal
 // ZIP laden (mit Limit), sha256, Manifest mit @voltgate/sdk, id/Version, Lizenz, engines,
-// Abhängigkeiten im Katalog und Berechtigungen gegen Kategorien. Ergebnis als Befunde mit Code.
+// Abhängigkeiten im Katalog, Berechtigungen gegen Kategorien und Angaben zum Release (Tage, Hinweise). Ergebnis als Befunde mit Code.
 import {
   VERSION_PATTERN,
   assertPackageFiles,
@@ -13,6 +13,7 @@ import {
   satisfies,
 } from "@voltgate/sdk/internal";
 import { fetchBytes, verifySha256 } from "@voltgate/sdk/internal/node";
+import { CATALOG_NOTES_MAX } from "@voltgate/sdk/schema";
 import { strFromU8, unzipSync } from "fflate";
 import { isPermissive, nonOsiLicenses } from "./licenses.mjs";
 
@@ -76,6 +77,9 @@ function checkEntryFields(entry, report, options) {
   if (!TIERS.includes(entry.tier)) report.error("E101", `tier muss official oder community sein`);
   if (!isUrl(entry.homepage, options)) report.error("E101", "homepage muss eine https-URL sein");
   checkLicense(entry.license, report);
+  if (entry.added !== undefined && !isDate(entry.added)) {
+    report.error("E104", "added muss ein Tag im Format YYYY-MM-DD sein");
+  }
   const channels = Object.keys(entry.channels ?? {});
   if (channels.length === 0 || channels.some((c) => !CHANNELS.includes(c))) {
     report.error("E101", "channels braucht stable und/oder beta, sonst nichts");
@@ -118,6 +122,7 @@ function isUrl(value, options) {
  * @returns {Promise<CheckedRelease | null>}
  */
 async function checkRelease(entry, release, report, options) {
+  checkReleaseInfo(release, report);
   if (!checkReleaseFields(release, report, options)) return null;
   let bytes;
   try {
@@ -140,6 +145,26 @@ function checkReleaseFields(release, report, options) {
   if (!SHA256.test(String(release.sha256))) problems.push("sha256 (64 Hex-Zeichen)");
   if (problems.length > 0) report.error("E103", `Ungültige Felder: ${problems.join(", ")}`);
   return problems.length === 0;
+}
+
+/** Angaben zum Release (E104): `published` als Tag, `notes` als Text mit höchstens 4000 Zeichen */
+function checkReleaseInfo(release, report) {
+  const problems = [];
+  if (release.published !== undefined && !isDate(release.published)) {
+    problems.push("published (YYYY-MM-DD)");
+  }
+  const { notes } = release;
+  if (notes !== undefined && (typeof notes !== "string" || notes.length > CATALOG_NOTES_MAX)) {
+    problems.push(`notes (Text, höchstens ${CATALOG_NOTES_MAX} Zeichen)`);
+  }
+  if (problems.length > 0) report.error("E104", `Ungültige Angaben zum Release: ${problems.join(", ")}`);
+}
+
+/** Tag als `YYYY-MM-DD`, den es im Kalender gibt (YAML liefert ihn als Text) */
+function isDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
 /** Entpackt mit Grenzen, prüft Pfade, Manifest und Pflichtdateien und bildet den Index-Auszug */

@@ -1,5 +1,5 @@
-// Index aus geprüften Einträgen: je Addon Stufe, Homepage, Lizenz und Kanäle mit Version, URL,
-// sha256 und Manifest-Auszug (`catalogExcerpt` aus @voltgate/sdk: Gerätetypen, mDNS, Texte de/en);
+// Index aus geprüften Einträgen: je Addon Stufe, Homepage, Lizenz, `added` und Kanäle mit Version, URL,
+// sha256, `published`, `notes` und Manifest-Auszug (`catalogExcerpt` aus @voltgate/sdk: Gerätetypen, mDNS, Texte de/en);
 // geprüft gegen das Schema `CatalogIndex`
 import { formatIssues, schemaIssues } from "@voltgate/sdk/internal";
 import { CatalogIndex } from "@voltgate/sdk/schema";
@@ -30,9 +30,15 @@ function indexEntry(entry, result) {
       version: release.version,
       url: release.url,
       sha256: release.sha256,
+      ...optional({ published: release.published, notes: release.notes }),
       manifest: release.excerpt,
     };
   }
   const { id, tier, homepage, license } = entry;
-  return { id, tier, homepage, license, channels };
+  return { id, tier, homepage, license, ...optional({ added: entry.added }), channels };
+}
+
+/** Nur gesetzte Felder: Ein Index ohne die neuen Angaben bleibt unverändert */
+function optional(fields) {
+  return Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
 }

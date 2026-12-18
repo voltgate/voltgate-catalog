@@ -13,11 +13,15 @@ Katalog-Schlüssel, der in voltgate fest eingetragen ist (`OFFICIAL_CATALOG_KEY`
   tier: official # oder community
   homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/forecast-solar
   license: Apache-2.0
+  added: "2026-12-18" # optional: Tag der Aufnahme, 30 Tage lang „neu“ im Marketplace
   channels:
     stable:
       version: 1.0.0
       url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.0.0/forecast-solar-1.0.0.zip
       sha256: <64 Hex-Zeichen>
+      published: "2026-12-18" # optional: Tag des Release
+      notes: | # optional: Release-Hinweise als Klartext, höchstens 4000 Zeichen
+        - Neu: …
     beta: # optional, muss neuer sein als stable
       version: 1.1.0-beta.1
       url: …
@@ -25,6 +29,9 @@ Katalog-Schlüssel, der in voltgate fest eingetragen ist (`OFFICIAL_CATALOG_KEY`
   ```
 
   Die URL zeigt auf ein unveränderliches Release-Asset (ZIP aus `voltgate-addon pack`).
+  `voltgate-addon pack` und `release` übernehmen `published` und `notes` aus dem Abschnitt der Version
+  in `RELEASES.md` des Addons; `added` setzt nur `release`, und nur beim ersten Eintrag. Ein
+  vorhandenes `added` bleibt bei Updates unverändert, sonst stünde das Addon wieder als „neu“ da.
 - `scripts/check.mjs` – prüft alle Einträge und gibt einen Bericht aus (Exit-Code 1 bei Fehlern).
 - `scripts/build-index.mjs` – baut `dist/index.json` und signiert ihn nach `dist/index.json.minisig`.
 - `vendor/voltgate-sdk-*.tgz` – `@voltgate/sdk` als lokaler Tarball, bis das Paket auf npm liegt
@@ -33,8 +40,10 @@ Katalog-Schlüssel, der in voltgate fest eingetragen ist (`OFFICIAL_CATALOG_KEY`
 
 ## Index-Format
 
-`build-index.mjs` schreibt je Addon `id`, `tier`, `homepage`, `license` und je Kanal `version`, `url`,
-`sha256` und einen Auszug aus dem Manifest. Den Auszug bildet `catalogExcerpt` aus
+`build-index.mjs` schreibt je Addon `id`, `tier`, `homepage`, `license`, `added` (falls gesetzt) und
+je Kanal `version`, `url`, `sha256`, `published` und `notes` (falls gesetzt) und einen Auszug aus dem
+Manifest. voltgate ab 0.9.0 zeigt mit `added` das Badge „neu“ (höchstens 30 Tage) und mit `notes` die
+Release-Hinweise eines Updates; ältere Versionen übergehen die Felder. Den Auszug bildet `catalogExcerpt` aus
 `@voltgate/sdk/internal` (dieselbe Funktion nutzt der Fake-Katalog der voltgate-Tests):
 
 - `name`, `description`, `categories`, `dependencies`, `permissions`, `engines`, `locales`
@@ -73,6 +82,7 @@ erscheinen in voltgate mit dem Hinweis „von Dritten“.
 | E101 | Eintrag ungültig (id, Dateiname, tier, homepage, channels) |
 | E102 | Lizenz nicht OSI-anerkannt |
 | E103 | Release-Felder ungültig (version, url, sha256) |
+| E104 | Ungültige Angaben zum Release (`added`/`published` kein Tag `YYYY-MM-DD`, `notes` kein Text oder länger als 4000 Zeichen) |
 | E201 | Download fehlgeschlagen (auch über 20 MB) |
 | E202 | sha256 passt nicht |
 | E204 | Paket oder Manifest ungültig |

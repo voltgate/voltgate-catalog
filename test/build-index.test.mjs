@@ -67,6 +67,36 @@ it("schreibt Gerätetypen, mDNS und deren Texte in den Index", async () => {
   assert.equal(excerpt.texts.de.devices["plug-switch"].name, "Schaltsteckdose");
 });
 
+it("legt location unter extraPermissions ab, permissions bleibt im Format von 0.8.0", async () => {
+  const permissions = { location: "read", network: ["api.example"] };
+  const dir = await writeEntries([entryFor(server.base, files, manifest({ id: "weather", permissions }))]);
+  const out = await mkdtemp(join(tmpdir(), "voltgate-catalog-out-"));
+  const result = await buildIndex(dir, out, { VOLTGATE_CATALOG_KEY: join(FIXTURES, "test-catalog.key") });
+  assert.equal(result.code, 0, result.stderr);
+  const index = JSON.parse(await readFile(join(out, "index.json"), "utf8"));
+  const excerpt = index.entries[0].channels.stable.manifest;
+  assert.deepEqual(excerpt.permissions, { network: ["api.example"] });
+  assert.deepEqual(excerpt.extraPermissions, { location: "read" });
+});
+
+it("übernimmt added, published und notes; ohne sie bleibt der Index wie bisher", async () => {
+  const fresh = entryFor(server.base, files, manifest({ id: "fresh" }));
+  fresh.added = "2026-12-18";
+  Object.assign(fresh.channels.stable, { published: "2026-12-18", notes: "- Neu: Wetter\n" });
+  const plain = entryFor(server.base, files, manifest({ id: "plain" }));
+  const dir = await writeEntries([fresh, plain]);
+  const out = await mkdtemp(join(tmpdir(), "voltgate-catalog-out-"));
+  const result = await buildIndex(dir, out, { VOLTGATE_CATALOG_KEY: join(FIXTURES, "test-catalog.key") });
+  assert.equal(result.code, 0, result.stderr);
+  const index = JSON.parse(await readFile(join(out, "index.json"), "utf8"));
+  const [withFields, without] = index.entries;
+  assert.equal(withFields.added, "2026-12-18");
+  assert.equal(withFields.channels.stable.published, "2026-12-18");
+  assert.equal(withFields.channels.stable.notes, "- Neu: Wetter\n");
+  assert.deepEqual(Object.keys(without), ["id", "tier", "homepage", "license", "channels"]);
+  assert.deepEqual(Object.keys(without.channels.stable), ["version", "url", "sha256", "manifest"]);
+});
+
 it("bricht ohne Schlüssel und bei Prüffehlern ab", async () => {
   const bad = entryFor(server.base, files, manifest({ id: "bad" }), { sha256: "1".repeat(64) });
   const dir = await writeEntries([bad]);

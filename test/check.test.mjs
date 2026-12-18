@@ -100,4 +100,20 @@ describe("check", () => {
     assert.equal(result.ok, true);
     assert.deepEqual(codes(result.results[0]), ["W101"]);
   });
+
+  it("prüft added, published und notes (E104)", async () => {
+    const good = entryFor(server.base, files, manifest({ id: "good" }));
+    good.added = "2026-12-18";
+    Object.assign(good.channels.stable, { published: "2026-12-18", notes: "- Neu: Wetter" });
+    const day = entryFor(server.base, files, manifest({ id: "day" }));
+    day.added = "2026-02-30";
+    const release = entryFor(server.base, files, manifest({ id: "rel" }));
+    Object.assign(release.channels.stable, { published: "18.12.2026", notes: "x".repeat(4001) });
+    const result = await check([good, day, release]);
+    const byId = Object.fromEntries(result.results.map((r) => [r.id, codes(r)]));
+    assert.deepEqual(byId, { day: ["E104"], good: [], rel: ["E104"] });
+    const [finding] = result.results.find((r) => r.id === "rel")?.findings ?? [];
+    assert.match(finding.message, /published \(YYYY-MM-DD\), notes \(Text, höchstens 4000 Zeichen\)/);
+    assert.match(formatReport(result), /\[E104\] stable: Ungültige Angaben zum Release/);
+  });
 });

@@ -4,9 +4,11 @@ import { join } from "node:path";
 import { parse } from "yaml";
 
 /**
- * @typedef {{ version: string, url: string, sha256: string }} ChannelRelease
+ * `published` (Tag des Release) und `notes` (Release-Hinweise, Klartext) sind optional, ebenso
+ * `added` (Tag der Aufnahme in den Katalog); alle Tage als `YYYY-MM-DD`
+ * @typedef {{ version: string, url: string, sha256: string, published?: string, notes?: string }} ChannelRelease
  * @typedef {{
- *   id: string, tier: string, homepage: string, license: string,
+ *   id: string, tier: string, homepage: string, license: string, added?: string,
  *   channels: { stable?: ChannelRelease, beta?: ChannelRelease },
  *   file: string
  * }} CatalogEntry
