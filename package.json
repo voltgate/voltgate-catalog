@@ -15,7 +15,7 @@
     "test": "node --test test/"
   },
   "dependencies": {
-    "@voltgate/sdk": "file:vendor/voltgate-sdk-0.9.0.tgz",
+    "@voltgate/sdk": "file:vendor/voltgate-sdk-0.10.2.tgz",
     "fflate": "^0.8.4",
     "yaml": "^2.9.1"
   }

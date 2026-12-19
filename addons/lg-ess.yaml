@@ -4,16 +4,12 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/lg-ess
 license: Apache-2.0
 channels:
   stable:
-    version: 2.0.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.0.0/lg-ess-2.0.0.zip
-    sha256: 632b5acdf52ea8f6cbdd6f91c1597e59098fc2cae25297fd545d4e88b556a1f0
-    published: 2026-12-18
+    version: 2.1.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.1.0/lg-ess-2.1.0.zip
+    sha256: 36104910ee2eda9fe202bd5f2467407ea65a012bf5fabdd46bbb80ef50c9fdf7
+    published: 2026-12-19
     notes: >-
-      - Ein Gerätetyp „LG ESS Home“ für Home 8/10 und Home 15; das Modell
-      erkennt der Verbindungstest und
-        zeigt es in Liste und Detail. Die Batterie ist nur steuerbar, wenn der Test die Steuerung erkannt
-        hat (ab Firmware-Build 7430)
-      - Bestehende Geräte „LG ESS Home 8/10“ und „LG ESS Home 15“ werden beim
-      Update übernommen
-
-      - Braucht voltgate 0.10.0
+      - Beim Einordnen schlägt voltgate für das ESS Speicher und Erzeuger (PV)
+      vor, für den Netzzähler den
+        Netzanschluss
+      - Braucht voltgate 0.10.2
