@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Holt @voltgate/sdk als Tarball aus dem Core-Repo nach vendor/ (bis das Paket auf npm liegt):
-// `pack-packages.mjs` in ../voltgate packt es wie für npm, danach installiert npm genau diesen Tarball,
-// damit package.json und die Prüfsumme in package-lock.json auch bei gleicher Version stimmen.
+// `pack-packages.mjs` in ../voltgate packt es wie für npm. Der Tarball heißt fest
+// `vendor/voltgate-sdk.tgz`, damit package.json bei jeder Core-Version gleich bleibt; `npm install` mit
+// genau dieser Datei erneuert node_modules und die Prüfsumme in package-lock.json.
 // Vorher in ../voltgate: npm run build
 // Aufruf: node scripts/sdk-pack.mjs [--core ../voltgate]
 import { execFileSync } from "node:child_process";
@@ -14,48 +15,49 @@ const ROOT = resolve(import.meta.dirname, "..");
 const VENDOR = join(ROOT, "vendor");
 const PACK_DIR = join(VENDOR, ".pack");
 const NAME = "@voltgate/sdk";
+const FILE = "voltgate-sdk.tgz";
 
 const { values } = parseArgs({
   options: { core: { type: "string", default: resolve(ROOT, "../voltgate") } },
 });
 
-/** Packt im Core-Repo nach vendor/.pack und liefert den Pfad des Tarballs */
+/**
+ * Packt im Core-Repo nach vendor/.pack und liefert Pfad und Version des Tarballs; Ausgabe:
+ * `@voltgate/sdk: <pfad>/voltgate-sdk-0.4.0.tgz (167 Dateien)`
+ */
 function pack(core) {
   const script = join(core, "scripts/pack-packages.mjs");
   if (!existsSync(script)) throw new Error(`${script} fehlt (Core-Repo unter --core?)`);
   const args = [script, "--only", "sdk", "--out", PACK_DIR];
   const lines = execFileSync(process.execPath, args, { cwd: core, encoding: "utf8" });
-  // Ausgabe: `@voltgate/sdk: <pfad>/voltgate-sdk-0.4.0.tgz (167 Dateien)`
-  const match = /^@voltgate\/sdk: (\S+\.tgz)/m.exec(lines);
+  const match = /^@voltgate\/sdk: (\S+-(\d+\.\d+\.\d+\S*)\.tgz)/m.exec(lines);
   if (!match) throw new Error(`${NAME} nicht gepackt:\n${lines}`);
-  return match[1];
+  return { path: match[1], version: match[2] };
 }
 
-/** Ersetzt die alten Tarballs in vendor/ durch den neuen und liefert seinen Dateinamen */
-async function replaceTarball(path) {
+/** Legt den Tarball unter festem Namen nach vendor/ und entfernt ältere mit Versionsnummer */
+async function moveTarball(path) {
   for (const file of await readdir(VENDOR)) {
-    if (file.endsWith(".tgz")) await rm(join(VENDOR, file));
+    if (file.endsWith(".tgz") && file !== FILE) await rm(join(VENDOR, file));
   }
-  const file = path.split("/").at(-1);
-  await rename(path, join(VENDOR, file));
-  return file;
+  await rename(path, join(VENDOR, FILE));
 }
 
-/** Installiert den Tarball neu; ohne das Entfernen bliebe bei gleicher Version die alte Prüfsumme */
-function install(file) {
-  const spec = `${NAME}@file:vendor/${file}`;
-  execFileSync("npm", ["uninstall", "--no-audit", "--no-fund", NAME], { cwd: ROOT, stdio: "inherit" });
-  execFileSync("npm", ["install", "--no-audit", "--no-fund", spec], { cwd: ROOT, stdio: "inherit" });
+/** Installiert den Tarball als dependency; npm übernimmt neuen Inhalt auch bei gleichem Namen */
+function install() {
+  const args = ["install", "--no-audit", "--no-fund", `${NAME}@file:vendor/${FILE}`];
+  execFileSync("npm", args, { cwd: ROOT, stdio: "inherit" });
 }
 
 try {
   await mkdir(VENDOR, { recursive: true });
-  const file = await replaceTarball(pack(resolve(values.core)));
-  await rm(PACK_DIR, { recursive: true, force: true });
-  install(file);
-  process.stdout.write(`vendor/: ${file}\n`);
+  const { path, version } = pack(resolve(values.core));
+  await moveTarball(path);
+  install();
+  process.stdout.write(`vendor/: ${NAME} ${version}\n`);
 } catch (err) {
-  await rm(PACK_DIR, { recursive: true, force: true });
   process.stderr.write(`sdk-pack fehlgeschlagen: ${err instanceof Error ? err.message : err}\n`);
   process.exitCode = 1;
+} finally {
+  await rm(PACK_DIR, { recursive: true, force: true });
 }

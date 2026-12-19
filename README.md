@@ -34,9 +34,10 @@ Katalog-Schlüssel, der in voltgate fest eingetragen ist (`OFFICIAL_CATALOG_KEY`
   vorhandenes `added` bleibt bei Updates unverändert, sonst stünde das Addon wieder als „neu“ da.
 - `scripts/check.mjs` – prüft alle Einträge und gibt einen Bericht aus (Exit-Code 1 bei Fehlern).
 - `scripts/build-index.mjs` – baut `dist/index.json` und signiert ihn nach `dist/index.json.minisig`.
-- `vendor/voltgate-sdk-*.tgz` – `@voltgate/sdk` als lokaler Tarball, bis das Paket auf npm liegt
+- `vendor/voltgate-sdk.tgz` – `@voltgate/sdk` als lokaler Tarball, bis das Paket auf npm liegt
   (`npm run sdk:pack` packt ihn mit `scripts/pack-packages.mjs` aus `../voltgate` wie für npm und
-  installiert ihn; vorher dort `npm run build`).
+  installiert ihn; vorher dort `npm run build`). Der Name bleibt bei jeder Version gleich, die
+  installierte Version zeigt `npm ls @voltgate/sdk`.
 
 ## Index-Format
 
@@ -132,7 +133,9 @@ in `addons/`, und zwar aus beiden Repos, die Addons enthalten:
 
 Beide bauen nur Addons, deren Version noch nicht im Kanal steht, und nennen je ZIP den Befehl zum
 Hochladen (`gh release create <id>-v<version> <zip> --latest=false`). Danach laufen hier
-`npm run check` und ein Commit bzw. Pull Request mit den geänderten YAML-Dateien.
+`npm run check` und ein Commit bzw. Pull Request mit den geänderten YAML-Dateien. Für die Addons aus
+voltgate-addons übernimmt `npm run ship -- addons <id>:<stufe> …` im Core-Repo alle Schritte bis
+zum geprüften Index; `npm run ship -- core …` erneuert hier `vendor/voltgate-sdk.tgz`.
 
 ## Veröffentlichung
 
