@@ -4,13 +4,13 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/goe
 license: Apache-2.0
 channels:
   stable:
-    version: 1.1.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/goe-v1.1.0/goe-1.1.0.zip
-    sha256: ac1e283c3ebd16eb7d80e7a21860ee7c6b6224487d42c10e4ac4d70535ae02fa
-    published: 2026-12-18
+    version: 1.2.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/goe-v1.2.0/goe-1.2.0.zip
+    sha256: c36af25a3aeb8ee4f7a678161c6a887dd5521c5c3eb9a3e954bdeaafff5e1b09
+    published: 2026-12-20
     notes: >-
-      - Der Verbindungstest erkennt, ob die Wallbox die Phasen umschalten kann,
-      und zeigt das Modell aus
-        dem Gerät, z. B. „go-eCharger Gemini“, in Liste und Detail. Ohne Umschaltung meldet das Addon
-        keine Phasen
-      - Braucht voltgate 0.10.0
+      - go-e-Wallboxen erscheinen jetzt unter „Gefunden im Netzwerk“ und lassen
+      sich mit einem Klick
+        anlegen, mit Modell, Seriennummer und Firmware. Das klappt auch, solange die HTTP-API v2 in der
+        go-e-App noch aus ist; der Verbindungstest erinnert dich dann daran
+      - Braucht voltgate 0.11.0
