@@ -4,17 +4,9 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
 license: Apache-2.0
 channels:
   stable:
-    version: 2.2.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.2.0/tibber-2.2.0.zip
-    sha256: 6209102a136ff5410e7097f5bd49a5efb66fa625175060c420fcc9f4f21c6f7d
+    version: 2.2.1
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.2.1/tibber-2.2.1.zip
+    sha256: 8d454c33666057a254367da3f396868b88e14c18ee4793b24aa59927b6804893
     published: 2026-12-21
-    notes: >-
-      - Karte „Strompreis“ in der Übersicht im neuen Aufbau wie „Heute“: Säulen
-      je Stunde, darunter eine Leiste mit dem Preis jetzt, der günstigsten
-      Stunde, dem Mittel des Tages und dem niedrigsten Preis von morgen
-
-      - Beim Anordnen der Übersicht wählst du, ob die Karte einen Tag oder zwei
-      Tage (heute und morgen) zeigt. Solange Tibber die Preise für morgen noch
-      nicht veröffentlicht hat, steht dort „Preise für morgen ab ca. 13 Uhr“
-
-      - Braucht voltgate 0.14.2
+    notes: "- Karte „Strompreis“: Die Säulen der vergangenen Stunden sind wieder gut
+      zu sehen. Die aktuelle Stunde bleibt farbig markiert"

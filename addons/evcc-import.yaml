@@ -4,6 +4,19 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/evcc-impo
 license: Apache-2.0
 channels:
   stable:
-    version: 1.0.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/evcc-import-v1.0.1/evcc-import-1.0.1.zip
-    sha256: 812813ece07ccd4df791de18980859eaa24b90d9aa334b2d2f187b35dc531b69
+    version: 1.0.3
+    url: https://github.com/voltgate/voltgate-addons/releases/download/evcc-import-v1.0.3/evcc-import-1.0.3.zip
+    sha256: ea8954aac1f5f2a4c9a7eb73864427c017f645a2d5c8e828bda3202f3c3c0116
+    published: 2026-12-21
+    notes: >-
+      - Die Seite verlinkt die Checkliste für den Umstieg von evcc zu voltgate
+      (Schritt für Schritt mit Schattenbetrieb). Die Übersicht von voltgate
+      zeigt den Link nicht mehr.
+
+      - „Zur Historie“ öffnet den Verlauf von voltgate (ab voltgate 0.6.0 unter
+      einer festen Adresse).
+
+      - Die Seite hat den neuen Seitenkopf von voltgate 0.6.0 mit Titel und
+      Kurzbeschreibung.
+
+      - Braucht voltgate 0.6.0 oder neuer.
