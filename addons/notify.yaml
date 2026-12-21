@@ -4,11 +4,14 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/notify
 license: Apache-2.0
 channels:
   stable:
-    version: 1.0.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v1.0.1/notify-1.0.1.zip
-    sha256: 76dedd844ba74538368c1f3eef96209408def9d7d8eb2db54ea33493a54b1689
+    version: 1.1.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v1.1.0/notify-1.1.0.zip
+    sha256: 22e95eb2064e8b178838ded7db4701385b0128bbcb17cf1f876dd11b315f9121
     published: 2026-12-21
-    notes: "- ntfy: Der Hinweis unter „Thema“ nennt ein Beispiel und erinnert daran,
-      dass ein Thema auf ntfy.sh ohne Zugangstoken öffentlich ist und einen
-      schwer zu erratenden Namen braucht. Der Hinweis unter „Zugangstoken“
-      erklärt, wann du einen Token brauchst"
+    notes: >-
+      - ntfy: Beim Anlegen steht im Feld „Thema“ schon ein zufälliger Name wie
+      `voltgate-haus-…` mit zehn Zeichen. Über den Button rechts im Feld
+      erzeugst du einen neuen. So landen die Nachrichten verschiedener Häuser
+      nicht im selben Thema
+
+      - Braucht voltgate 0.16 oder neuer
