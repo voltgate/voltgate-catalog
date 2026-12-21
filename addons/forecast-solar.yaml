@@ -4,16 +4,15 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/forecast-
 license: Apache-2.0
 channels:
   stable:
-    version: 1.1.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.1.0/forecast-solar-1.1.0.zip
-    sha256: 770560205af420b9af7aa4ec4cde268beb30cd31d5deb3728cc6c234d0518b25
-    published: 2026-12-18
-    notes: >-
-      - Braucht voltgate ab 0.9.0. Das Addon liest den Standort aus Haus ›
-      Standort jetzt mit der neuen
-        Berechtigung „Standort des Hauses lesen“. Ohne eigene Koordinaten im Addon fehlt die Prognose mit
-        einem älteren Stand des Addons, sobald voltgate 0.9.0 läuft: Aktualisiere deshalb auf 1.1.0.
-      - Neue Karte „PV-Prognose“ in der Übersicht: Prognose für heute, die
-      Erzeugung bisher mit der
-        Abweichung von der Prognose, ein Tagesdiagramm mit Prognose und Ist und die Prognose für morgen.
-        Tage gelten in der Zeitzone deines Hauses
+    version: 1.1.1
+    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.1.1/forecast-solar-1.1.1.zip
+    sha256: 0536ecff52aeba96960bae510250db02ece6ab9325f190e8c5cbbb040f185ff4
+    published: 2026-12-21
+    notes: "- Nach einem Neustart von voltgate ist die Prognose aller Dachflächen
+      sofort wieder da. Bisher kamen die Flächen nacheinander im Abstand von
+      einigen Minuten zurück, weil Forecast.Solar die Zahl der Abfragen
+      begrenzt. So lange zeigten die Übersicht und die Karte „PV-Prognose“ zu
+      wenig, und Strategien planten mit zu wenig PV. Das Addon merkt sich jetzt
+      den letzten Stand jeder Fläche, höchstens drei Stunden lang, und fragt
+      erst eine Stunde danach neu ab. Nach einer Änderung der Fläche oder des
+      Standorts fragt es sofort neu ab"
