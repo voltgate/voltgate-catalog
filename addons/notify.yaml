@@ -4,6 +4,11 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/notify
 license: Apache-2.0
 channels:
   stable:
-    version: 1.0.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v1.0.0/notify-1.0.0.zip
-    sha256: 00f76e67f97e4cae071dc0beff4b3307984574c2132894a4e7b0d567ddf9b655
+    version: 1.0.1
+    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v1.0.1/notify-1.0.1.zip
+    sha256: 76dedd844ba74538368c1f3eef96209408def9d7d8eb2db54ea33493a54b1689
+    published: 2026-12-21
+    notes: "- ntfy: Der Hinweis unter „Thema“ nennt ein Beispiel und erinnert daran,
+      dass ein Thema auf ntfy.sh ohne Zugangstoken öffentlich ist und einen
+      schwer zu erratenden Namen braucht. Der Hinweis unter „Zugangstoken“
+      erklärt, wann du einen Token brauchst"
