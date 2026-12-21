@@ -4,10 +4,17 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
 license: Apache-2.0
 channels:
   stable:
-    version: 2.1.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.1.0/tibber-2.1.0.zip
-    sha256: e3f2bf32ce0abe4d5f5c2858b95582353a8a277be490cc46445bb478ab7a20ec
-    published: 2026-12-19
-    notes: |-
-      - Tibber Pulse startet beim Einordnen als Netzanschluss
-      - Braucht voltgate 0.10.2
+    version: 2.2.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.2.0/tibber-2.2.0.zip
+    sha256: 6209102a136ff5410e7097f5bd49a5efb66fa625175060c420fcc9f4f21c6f7d
+    published: 2026-12-21
+    notes: >-
+      - Karte „Strompreis“ in der Übersicht im neuen Aufbau wie „Heute“: Säulen
+      je Stunde, darunter eine Leiste mit dem Preis jetzt, der günstigsten
+      Stunde, dem Mittel des Tages und dem niedrigsten Preis von morgen
+
+      - Beim Anordnen der Übersicht wählst du, ob die Karte einen Tag oder zwei
+      Tage (heute und morgen) zeigt. Solange Tibber die Preise für morgen noch
+      nicht veröffentlicht hat, steht dort „Preise für morgen ab ca. 13 Uhr“
+
+      - Braucht voltgate 0.14.2
