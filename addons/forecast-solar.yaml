@@ -4,19 +4,14 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/forecast-
 license: Apache-2.0
 channels:
   stable:
-    version: 1.2.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.2.1/forecast-solar-1.2.1.zip
-    sha256: 3ac0d2faa76aa33ad065aa17af006ebb41d84a06a59e986fce6450a5ceadf91d
+    version: 1.3.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.3.0/forecast-solar-1.3.0.zip
+    sha256: d530923fefce49e0d1f693c891b8f334d3841d88fd423345111e6457e004c7db
     published: 2026-12-22
     notes: >-
-      - Verständlicher Hinweis, wenn Forecast.Solar keine Daten von PVGIS
-      bekommt. Das passiert vor allem nach einer Änderung von Neigung oder
-      Ausrichtung, solange PVGIS nicht erreichbar ist. Bisher zeigte der
-      Verbindungstest nur „No PVGIS database available“. Jetzt erklärt er, dass
-      das meist vorübergehend ist, dass du trotzdem speichern kannst und dass
-      voltgate alle 15 Minuten neu abfragt
+      - Fährst du in der Karte „PV-Prognose“ mit der Maus über das Diagramm,
+      zeigt die Leiste statt der Werte für heute die Prognose und die
+      Ist-Erzeugung zu dieser Uhrzeit
 
-      - Die Karte „PV-Prognose“ verschwindet nicht mehr, wenn keine Dachfläche
-      eine Prognose hat. Sie sagt dann, dass die Prognose fehlt, und führt zu
-      den Geräten. Fehlt nur ein Teil der Flächen, nennt sie, wie viele, weil
-      die Werte dann zu niedrig sind
+      - Die Karte passt sich wieder ihrer Spalte an, wenn die Übersicht schmaler
+      wird, etwa nach dem Ausklappen der Seitenleiste
