@@ -4,13 +4,20 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/goe
 license: Apache-2.0
 channels:
   stable:
-    version: 1.2.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/goe-v1.2.0/goe-1.2.0.zip
-    sha256: c36af25a3aeb8ee4f7a678161c6a887dd5521c5c3eb9a3e954bdeaafff5e1b09
-    published: 2026-12-20
+    version: 1.3.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/goe-v1.3.0/goe-1.3.0.zip
+    sha256: b442aa1060ec9b456c4b10d39402ad65e628acbd4d2dac223bcb06d1dd3a081f
+    published: 2026-12-22
     notes: >-
-      - go-e-Wallboxen erscheinen jetzt unter „Gefunden im Netzwerk“ und lassen
-      sich mit einem Klick
-        anlegen, mit Modell, Seriennummer und Firmware. Das klappt auch, solange die HTTP-API v2 in der
-        go-e-App noch aus ist; der Verbindungstest erinnert dich dann daran
-      - Braucht voltgate 0.11.0
+      - Pausierst du die Wallbox über voltgate (oder lädt sie auf Befehl),
+      bleibt das nach dem Abstecken,
+        einem Neustart oder Stromausfall der Wallbox erhalten. Bisher fiel sie dann auf ihre eigene
+        Freigabe zurück und lud eventuell ungewollt; voltgate stellt den letzten Zustand wieder her
+      - voltgate merkt sich die Seriennummer der Wallbox. Antwortet unter der
+      Adresse plötzlich eine
+        andere Wallbox, etwa nach einer neuen IP-Vergabe im Router, sendet voltgate keine Befehle mehr an
+        sie und zeigt das an der Verbindung an
+      - Der Ladestrom wird gegen die Grenzen der Wallbox geprüft (Minimum und
+      Maximum aus der go-e-App).
+        Ein Wert außerhalb wird abgelehnt statt still angepasst
+      - Braucht voltgate 0.17.0

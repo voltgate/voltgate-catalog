@@ -4,12 +4,25 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/lg-ess
 license: Apache-2.0
 channels:
   stable:
-    version: 2.1.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.1.0/lg-ess-2.1.0.zip
-    sha256: 36104910ee2eda9fe202bd5f2467407ea65a012bf5fabdd46bbb80ef50c9fdf7
-    published: 2026-12-19
+    version: 2.2.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.2.0/lg-ess-2.2.0.zip
+    sha256: 771f124ace300d04cce023188b75d3151012451d6ba465261b4e7c13f5cfb9f7
+    published: 2026-12-22
     notes: >-
-      - Beim Einordnen schlägt voltgate für das ESS Speicher und Erzeuger (PV)
-      vor, für den Netzzähler den
-        Netzanschluss
-      - Braucht voltgate 0.10.2
+      - Der Mindest-Ladestand muss unter dem Ziel-Ladestand liegen. „Verbindung
+      testen“ weist eine
+        falsche Einstellung ab; zur Laufzeit lehnt voltgate dann „Laden“ und „Halten“ ab, „Normal“ geht
+        immer
+      - „Normal“ und „Halten“ laden nicht mehr aus dem Netz; nur „Laden“
+      schaltet das Netzladen des ESS
+        ein. „Halten“ hält mindestens den Mindest-Ladestand + 1 %
+      - Den Modus liest voltgate jetzt vom Speicher (alle 30 Sekunden und nach
+      jedem Befehl). Änderst du
+        Reserve oder Netzladen in der LG-App, zeigt voltgate den passenden Modus
+      - Nach einem Absturz oder Neustart während des Wechsels von „Halten“ auf
+      „Normal“ bleibt der
+        Speicher nicht mehr auf 100 % Reserve mit Netzladen stehen. Beim Beenden wartet das Addon, bis der
+        Zielwert geschrieben ist
+      - Lehnt der Speicher eine Einstellung ab oder antwortet ohne Bestätigung,
+      meldet voltgate den Befehl
+        als gescheitert

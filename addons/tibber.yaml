@@ -4,9 +4,15 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
 license: Apache-2.0
 channels:
   stable:
-    version: 2.2.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.2.1/tibber-2.2.1.zip
-    sha256: 8d454c33666057a254367da3f396868b88e14c18ee4793b24aa59927b6804893
-    published: 2026-12-21
-    notes: "- Karte „Strompreis“: Die Säulen der vergangenen Stunden sind wieder gut
-      zu sehen. Die aktuelle Stunde bleibt farbig markiert"
+    version: 2.2.2
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.2.2/tibber-2.2.2.zip
+    sha256: bf9414bc88d8947930d4319fac1677497ef09a707f3a9a56387a212a11f58790
+    published: 2026-12-22
+    notes: >-
+      - Hängt der Lesekopf des Pulse und schickt die Bridge immer dasselbe
+      Telegramm, gilt der Netzwert
+        nicht mehr als aktuell: voltgate meldet nur neue Telegramme, der Wert veraltet nach kurzer Zeit,
+        und die Regelung schaltet nicht mehr nach einer eingefrorenen Messung
+      - Kommen Messungen aus der Tibber-Cloud verspätet an, rechnet voltgate mit
+      ihrem Zeitpunkt statt mit
+        dem Zeitpunkt des Empfangs
