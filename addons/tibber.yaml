@@ -4,17 +4,11 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
 license: Apache-2.0
 channels:
   stable:
-    version: 2.3.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.3.1/tibber-2.3.1.zip
-    sha256: 6c3e62038dad95ab381556363fa9b0d9507fa32bde0732bb869202f0c391c0fa
+    version: 2.4.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.4.0/tibber-2.4.0.zip
+    sha256: 3bc421e5271a4d3c75de8c684fccd697871a63f8c615fecddc330cfa4ec11b74
     published: 2026-12-23
     notes: >-
-      - Log: Stellst du in voltgate den Log-Level auf „Debug“, steht im Log,
-      unter welchem Pfad die Bridge
-        antwortet, ob der Zähler fehlerhafte Pakete schickt, wann sich die Live-Verbindung der Cloud
-        verbindet und ob ihre Messungen verspätet ankommen. Jeder Zustand steht nur einmal im Log, wenn
-        er sich ändert
-      - Log: Sind die Strompreise nach einem Fehler wieder abrufbar, steht das
-      jetzt im Log („tibber
-        prices available again“), ebenso das Ende einer hängenden Bridge mit der Dauer
-      - Braucht voltgate 0.20.0
+      - Übersicht → Strompreis: Die Säulen beginnen auf derselben Höhe wie die
+      Diagramme in „Heute“ und
+        „PV-Prognose“. Braucht voltgate 0.21.0

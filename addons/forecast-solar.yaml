@@ -4,12 +4,11 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/forecast-
 license: Apache-2.0
 channels:
   stable:
-    version: 1.3.2
-    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.3.2/forecast-solar-1.3.2.zip
-    sha256: 8613972718c45b5c0a785b1306077499ad9eb522bf98be4d97a7abf60bdde9ff
+    version: 1.4.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.4.0/forecast-solar-1.4.0.zip
+    sha256: 8f37847487299dabfbf71492fbfdfd3f1dd600c425768e816e85cddd3009b14f
     published: 2026-12-23
     notes: >-
-      - Meldet Forecast.Solar einen Fehler mit dem Standort (zum Beispiel „No
-      PVGIS database available
-        for …“), stehen die Koordinaten weder im Log noch in der Fehlermeldung am Gerät. Bisher landeten
-        sie über die Fehlermeldung am Gerät trotzdem im Log
+      - Übersicht → PV-Prognose: Die Legende steht als eigene Zeile direkt unter
+      dem Titel, das Diagramm
+        beginnt darunter auf derselben Höhe wie in „Heute“ und „Strompreis“. Braucht voltgate 0.21.0
