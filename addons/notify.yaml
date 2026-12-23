@@ -4,14 +4,13 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/notify
 license: Apache-2.0
 channels:
   stable:
-    version: 1.1.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v1.1.0/notify-1.1.0.zip
-    sha256: 22e95eb2064e8b178838ded7db4701385b0128bbcb17cf1f876dd11b315f9121
-    published: 2026-12-21
+    version: 1.1.1
+    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v1.1.1/notify-1.1.1.zip
+    sha256: bd14922fe8feabad989d55254fee4a7c52948c3b1f0d23ed948be97c3f26f07e
+    published: 2026-12-23
     notes: >-
-      - ntfy: Beim Anlegen steht im Feld „Thema“ schon ein zufälliger Name wie
-      `voltgate-haus-…` mit zehn Zeichen. Über den Button rechts im Feld
-      erzeugst du einen neuen. So landen die Nachrichten verschiedener Häuser
-      nicht im selben Thema
-
-      - Braucht voltgate 0.16 oder neuer
+      - Log: Stellst du in voltgate den Log-Level auf „Debug“, steht im Log,
+      welches Ereignis kein Kanal
+        haben wollte und welche Nachricht über welchen Kanal (ntfy, Telegram, Webhook) hinausging, mit
+        Dauer. Inhalt, Thema, Chat-ID, Token und Adresse stehen nie im Log
+      - Braucht voltgate 0.20.0

@@ -4,19 +4,13 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/evcc-impo
 license: Apache-2.0
 channels:
   stable:
-    version: 1.0.3
-    url: https://github.com/voltgate/voltgate-addons/releases/download/evcc-import-v1.0.3/evcc-import-1.0.3.zip
-    sha256: ea8954aac1f5f2a4c9a7eb73864427c017f645a2d5c8e828bda3202f3c3c0116
-    published: 2026-12-21
+    version: 1.0.4
+    url: https://github.com/voltgate/voltgate-addons/releases/download/evcc-import-v1.0.4/evcc-import-1.0.4.zip
+    sha256: b2b9ae3fb01ec7771c0bff3f5ecd73dd512116b3817de7560287c2a674e2655a
+    published: 2026-12-23
     notes: >-
-      - Die Seite verlinkt die Checkliste für den Umstieg von evcc zu voltgate
-      (Schritt für Schritt mit Schattenbetrieb). Die Übersicht von voltgate
-      zeigt den Link nicht mehr.
-
-      - „Zur Historie“ öffnet den Verlauf von voltgate (ab voltgate 0.6.0 unter
-      einer festen Adresse).
-
-      - Die Seite hat den neuen Seitenkopf von voltgate 0.6.0 mit Titel und
-      Kurzbeschreibung.
-
-      - Braucht voltgate 0.6.0 oder neuer.
+      - Log: Beim Log-Level „Debug“ steht im Log, wie viele Quellen die
+      hochgeladene Datei hat und wie
+        viele Zeilen jeder Block des Imports geschrieben bzw. übersprungen hat. Eine abgelehnte Datei
+        steht mit Grund im Log. Der Dateiname steht nie im Log
+      - Braucht voltgate 0.20.0
