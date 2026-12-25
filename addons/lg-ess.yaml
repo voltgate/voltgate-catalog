@@ -4,14 +4,12 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/lg-ess
 license: Apache-2.0
 channels:
   stable:
-    version: 2.2.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.2.1/lg-ess-2.2.1.zip
-    sha256: 283c09454f2a4d4371b6f18ce201f233f5b66562c024064a2a1cbc4e3a90ba38
-    published: 2026-12-23
+    version: 2.3.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.3.0/lg-ess-2.3.0.zip
+    sha256: 8d9ee20696d561a04616789498ba81aa280e8ad64a9520b997b800df5b641ba5
+    published: 2026-12-25
     notes: >-
-      - Log: Stellst du in voltgate den Log-Level auf „Debug“, steht im Log,
-      wann sich voltgate am
-        Speicher anmeldet, welche Einstellungen der Batterie es liest und schreibt und wie es einen Modus
-        umsetzt (direkt schreiben oder erst die Batterie aufwecken). Jeder Zustand steht nur einmal im
-        Log, nicht bei jeder Abfrage
-      - Braucht voltgate 0.20.0
+      - Meldet die Reserve (Mindest-Ladestand) an voltgate, wenn voltgate den
+      Speicher steuert.
+        „Netzladen nach Prognose“ rechnet damit, solange du am Speicher keine eigene Reserve einträgst
+      - Braucht voltgate 0.25.0
