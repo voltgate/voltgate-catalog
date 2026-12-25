@@ -4,11 +4,13 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
 license: Apache-2.0
 channels:
   stable:
-    version: 2.4.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.4.0/tibber-2.4.0.zip
-    sha256: 3bc421e5271a4d3c75de8c684fccd697871a63f8c615fecddc330cfa4ec11b74
-    published: 2026-12-23
+    version: 2.4.1
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.4.1/tibber-2.4.1.zip
+    sha256: e8dd47e899d4cfd938a1649034e3e9df7585774ed9bc3dbe463c393979958acc
+    published: 2026-12-25
     notes: >-
-      - Übersicht → Strompreis: Die Säulen beginnen auf derselben Höhe wie die
-      Diagramme in „Heute“ und
-        „PV-Prognose“. Braucht voltgate 0.21.0
+      - Tibber Pulse (Bridge): Liefert die Bridge mitten in einem Telegramm des
+      Zählers ein
+        unvollständiges Telegramm, fragt voltgate sie nach einer halben Sekunde noch einmal ab, statt
+        gleich einen Fehler zu melden. Die kurzen Meldungen „Regelung pausiert“ und die Warnungen „No
+        valid SML frame“ im Log werden dadurch deutlich seltener.
