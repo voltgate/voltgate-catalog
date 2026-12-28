@@ -4,12 +4,15 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tapo
 license: Apache-2.0
 channels:
   stable:
-    version: 1.3.2
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tapo-v1.3.2/tapo-1.3.2.zip
-    sha256: 2166999bf8e29200d7cdf43e5db8f503d90648ee85443936f401f168ae64d54c
-    published: 2026-12-23
+    version: 1.3.3
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tapo-v1.3.3/tapo-1.3.3.zip
+    sha256: 83a614c8d6e153ea48e4769aa37ad923bf0f85b232edf8fc18ac183db067d2e7
+    published: 2026-12-28
     notes: >-
-      - Log: Ist eine Antwort der Steckdose nicht lesbar, steht im Log nur noch
-      „Response is not a JSON
-        object“ statt eines Ausschnitts der Antwort. Der Ausschnitt bestand aus Binärdaten und machte
-        Zeilen im Journal unlesbar („[blob data]“)
+      - Lehnt die Steckdose die Anmeldung ab (falsches Passwort), versucht
+      voltgate es erst nach 30
+        Sekunden wieder und wartet dann jedes Mal doppelt so lang, höchstens 15 Minuten. Bisher meldete es
+        sich alle paar Sekunden an, bis sich die Steckdose sperrte. „Verbindung testen“ versucht es sofort
+      - Antwortet eine Steckdose nur sehr langsam, bricht voltgate die Anfrage
+      nach 5 Sekunden ab, statt
+        beliebig lange zu warten

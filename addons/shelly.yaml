@@ -4,16 +4,13 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/shelly
 license: Apache-2.0
 channels:
   stable:
-    version: 2.1.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/shelly-v2.1.1/shelly-2.1.1.zip
-    sha256: ae86fa190f747f4c209fca1d5d4fed8d6bc2e5856430b076a8ed66af196b6396
-    published: 2026-12-23
+    version: 2.1.2
+    url: https://github.com/voltgate/voltgate-addons/releases/download/shelly-v2.1.2/shelly-2.1.2.zip
+    sha256: 86012da77ab0a37cc02c1159e08be7d614bce97a59da8a0ef21ea9d45e503f6a
+    published: 2026-12-28
     notes: >-
-      - Log: Stellst du in voltgate den Log-Level auf „Debug“, steht im Log,
-      welches Gerät voltgate
-        erkennt (Generation, Firmware, Kanäle), wann es sich neu anmeldet und wann eine Leistung unter der
-        Standby-Schwelle als 0 W zählt. Jeder Zustand steht nur einmal im Log, wenn er sich ändert
-      - Log: Das Ende einer Schutzabschaltung (Überlast, Übertemperatur) steht
-      jetzt im Log („shelly
-        protection cleared“)
-      - Braucht voltgate 0.20.0
+      - Meldet ein Zähler (Pro 3EM, Pro EM, PM Mini und ähnliche) einen Fehler
+      der Messung, etwa einen
+        fehlenden Stromwandler-Typ oder einen Strom außerhalb des Messbereichs, zeigt voltgate das als
+        Fehler am Gerät und rechnet nicht mehr mit dem falschen Wert. Andere Hinweise, etwa eine
+        vertauschte Phasenfolge, stehen nur im Log

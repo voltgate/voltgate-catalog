@@ -4,12 +4,17 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/lg-ess
 license: Apache-2.0
 channels:
   stable:
-    version: 2.3.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.3.0/lg-ess-2.3.0.zip
-    sha256: 8d9ee20696d561a04616789498ba81aa280e8ad64a9520b997b800df5b641ba5
-    published: 2026-12-25
+    version: 2.3.1
+    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.3.1/lg-ess-2.3.1.zip
+    sha256: d75d1fde385c3e4d5e31d728782a517f3742445f86d3872384404145181c02d5
+    published: 2026-12-28
     notes: >-
-      - Meldet die Reserve (Mindest-Ladestand) an voltgate, wenn voltgate den
-      Speicher steuert.
-        „Netzladen nach Prognose“ rechnet damit, solange du am Speicher keine eigene Reserve einträgst
-      - Braucht voltgate 0.25.0
+      - Die Hilfe zu „Mindest-Ladestand (normal)“ erklärt jetzt, dass dieser
+      Wert bei Notstrom der
+        Vorrat für einen Stromausfall ist
+      - Die Hilfetexte nennen jetzt das kurze Aufwecken: Wechselt der Speicher
+      von „halten“ auf „normal“,
+        steht die Reserve etwa 10 Sekunden lang auf 100 % und das Netzladen ist an
+      - Antwortet das ESS nur sehr langsam, bricht voltgate die Anfrage nach 8
+      Sekunden ab. Ein Befehl
+        samt neuer Anmeldung dauert höchstens 12 Sekunden, danach kommt am ESS nichts mehr verspätet an

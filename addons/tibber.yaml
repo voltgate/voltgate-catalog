@@ -4,13 +4,13 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
 license: Apache-2.0
 channels:
   stable:
-    version: 2.4.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.4.1/tibber-2.4.1.zip
-    sha256: e8dd47e899d4cfd938a1649034e3e9df7585774ed9bc3dbe463c393979958acc
-    published: 2026-12-25
+    version: 2.4.2
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.4.2/tibber-2.4.2.zip
+    sha256: 8c20ec1d56b7ec2dfc15b4864f05856993ca3a9046c270ffd1c00a1741826dca
+    published: 2026-12-28
     notes: >-
-      - Tibber Pulse (Bridge): Liefert die Bridge mitten in einem Telegramm des
-      Zählers ein
-        unvollständiges Telegramm, fragt voltgate sie nach einer halben Sekunde noch einmal ab, statt
-        gleich einen Fehler zu melden. Die kurzen Meldungen „Regelung pausiert“ und die Warnungen „No
-        valid SML frame“ im Log werden dadurch deutlich seltener.
+      - Fehlt in den Preisen von Tibber eine Viertelstunde, bleibt dort eine
+      Lücke. Bisher galt der Preis
+        davor bis zu eine Stunde lang weiter
+      - Fehlermeldungen am Gerät und im Log nennen die Kennung deines Zuhauses
+      nicht mehr
