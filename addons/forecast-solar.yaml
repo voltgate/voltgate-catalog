@@ -4,11 +4,8 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/forecast-
 license: Apache-2.0
 channels:
   stable:
-    version: 1.4.0
-    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.4.0/forecast-solar-1.4.0.zip
-    sha256: 8f37847487299dabfbf71492fbfdfd3f1dd600c425768e816e85cddd3009b14f
-    published: 2026-12-23
-    notes: >-
-      - Übersicht → PV-Prognose: Die Legende steht als eigene Zeile direkt unter
-      dem Titel, das Diagramm
-        beginnt darunter auf derselben Höhe wie in „Heute“ und „Strompreis“. Braucht voltgate 0.21.0
+    version: 1.4.1
+    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.4.1/forecast-solar-1.4.1.zip
+    sha256: 869291c84859077e692725ed7124718fdd050405c85667936ba14ab48d27d469
+    published: 2026-12-29
+    notes: "- Braucht voltgate 0.27.0"

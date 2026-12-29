@@ -4,13 +4,8 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/tibber
 license: Apache-2.0
 channels:
   stable:
-    version: 2.4.2
-    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.4.2/tibber-2.4.2.zip
-    sha256: 8c20ec1d56b7ec2dfc15b4864f05856993ca3a9046c270ffd1c00a1741826dca
-    published: 2026-12-28
-    notes: >-
-      - Fehlt in den Preisen von Tibber eine Viertelstunde, bleibt dort eine
-      Lücke. Bisher galt der Preis
-        davor bis zu eine Stunde lang weiter
-      - Fehlermeldungen am Gerät und im Log nennen die Kennung deines Zuhauses
-      nicht mehr
+    version: 2.4.3
+    url: https://github.com/voltgate/voltgate-addons/releases/download/tibber-v2.4.3/tibber-2.4.3.zip
+    sha256: 8eedc5253301d143265f30e364639e6836918396dfd810383afc19968f71db79
+    published: 2026-12-29
+    notes: "- Braucht voltgate 0.27.0"
