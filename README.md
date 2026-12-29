@@ -127,15 +127,15 @@ Die Einträge der offiziellen Addons (`tier: official`) schreibt `voltgate-addon
 in `addons/`, und zwar aus beiden Repos, die Addons enthalten:
 
 - [voltgate-addons](https://github.com/voltgate/voltgate-addons) (Geräte und Dienste):
-  `npm run release`
+  `npm run pack`
 - [voltgate](https://github.com/voltgate/voltgate) (Views und Strategien, ohne `hello-worker`):
   `node scripts/release-addons.mjs`
 
 Beide bauen nur Addons, deren Version noch nicht im Kanal steht, und nennen je ZIP den Befehl zum
 Hochladen (`gh release create <id>-v<version> <zip> --latest=false`). Danach laufen hier
 `npm run check` und ein Commit bzw. Pull Request mit den geänderten YAML-Dateien. Für die Addons aus
-voltgate-addons übernimmt `npm run ship -- addons <id>:<stufe> …` im Core-Repo alle Schritte bis
-zum geprüften Index; `npm run ship -- core …` erneuert hier `vendor/voltgate-sdk.tgz`.
+voltgate-addons übernimmt `npm run release -- addons <id>:<stufe> …` im Core-Repo alle Schritte bis
+zum geprüften Index; `npm run release -- core …` erneuert hier `vendor/voltgate-sdk.tgz`.
 
 ## Veröffentlichung
 
