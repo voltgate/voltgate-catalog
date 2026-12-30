@@ -4,13 +4,40 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/notify
 license: Apache-2.0
 channels:
   stable:
-    version: 1.1.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v1.1.1/notify-1.1.1.zip
-    sha256: bd14922fe8feabad989d55254fee4a7c52948c3b1f0d23ed948be97c3f26f07e
-    published: 2026-12-23
+    version: 2.0.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/notify-v2.0.0/notify-2.0.0.zip
+    sha256: e632e81c719d81ced9079c425ad66daebb40f4d78890639116324b81d4b8fe81
+    published: 2026-12-30
     notes: >-
-      - Log: Stellst du in voltgate den Log-Level auf „Debug“, steht im Log,
-      welches Ereignis kein Kanal
-        haben wollte und welche Nachricht über welchen Kanal (ntfy, Telegram, Webhook) hinausging, mit
-        Dauer. Inhalt, Thema, Chat-ID, Token und Adresse stehen nie im Log
-      - Braucht voltgate 0.20.0
+      - Welche Meldungen eines Geräts du bekommst, stellst du jetzt am Gerät
+      ein: in der Karte „Benachrichtigungen“ je Meldung „Aus“, „Nur einmal“ oder
+      „Immer“. Neu sind „Gestartet“ und „Fertig“, z. B. wenn die Waschmaschine
+      durch oder das Auto voll ist, auch wenn Steckdose und Kabel verbunden
+      bleiben
+
+      - **Einmal neu einstellen:** Die acht Schalter je Kanal entfallen und
+      werden nicht übernommen. „Nicht erreichbar“ und „Ladeplan verfehlt“ sind
+      je Gerät an, „Gestartet“ und „Fertig“ aus. Bisher kam „Beendet“ für jedes
+      Gerät, das willst du jetzt vermutlich bei einzelnen Geräten als „Fertig“
+      einschalten
+
+      - „Regelung pausiert“, „Update verfügbar“, „Addon ausgefallen“ und
+      „Weitere Ereignisse von Addons“ gelten jetzt für alle Kanäle und stehen
+      auf der Seite des Addons. Je Kanal wählst du nur noch, ob er Meldungen der
+      Geräte und allgemeine Meldungen bekommt
+
+      - Ruhezeit: Meldungen gehen nicht mehr verloren. Sie kommen am Ende der
+      Ruhezeit mit Uhrzeit, mehrere in einer Nachricht
+
+      - Kommt eine Nachricht nicht durch, z. B. ohne Internet, versucht das
+      Addon es bis zu 24 Stunden erneut, auch nach einem Neustart. In seltenen
+      Fällen kommt sie dadurch doppelt an
+
+      - Fällt ein Kanal aus, melden es nur deine anderen Kanäle
+
+      - Webhook: Statt `session.started` und `session.ended` kommen
+      `consumer.started` und `consumer.finished`. Mehrere gesammelte Meldungen
+      kommen als `notify.digest`, die einzelnen stehen in `data.items` mit
+      `event`, `title`, `message`, `ts` und `data`
+
+      - Braucht voltgate 0.29.0
