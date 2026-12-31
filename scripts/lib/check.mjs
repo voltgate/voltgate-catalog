@@ -12,9 +12,10 @@ import {
   parseManifest,
   satisfies,
 } from "@voltgate/sdk/internal";
-import { fetchBytes, verifySha256 } from "@voltgate/sdk/internal/node";
+import { verifySha256 } from "@voltgate/sdk/internal/node";
 import { CATALOG_NOTES_MAX } from "@voltgate/sdk/schema";
 import { strFromU8, unzipSync } from "fflate";
+import { downloadWithRetry } from "./download.mjs";
 import { isPermissive, nonOsiLicenses } from "./licenses.mjs";
 
 export const MAX_ZIP_BYTES = 20 * 1024 * 1024;
@@ -27,7 +28,7 @@ const SHA256 = /^[0-9a-f]{64}$/;
  * @typedef {{ level: "error" | "warning", code: string, message: string, channel?: string }} Finding
  * @typedef {{ version: string, url: string, sha256: string, manifest: object, excerpt: object }} CheckedRelease
  * @typedef {{ id: string, file: string, findings: Finding[], releases: Record<string, CheckedRelease> }} EntryResult
- * @typedef {{ fetch?: typeof fetch, allowHttp?: boolean }} CheckOptions
+ * @typedef {{ fetch?: typeof fetch, allowHttp?: boolean, wait?: (ms: number) => Promise<unknown> }} CheckOptions
  */
 
 /**
@@ -126,7 +127,8 @@ async function checkRelease(entry, release, report, options) {
   if (!checkReleaseFields(release, report, options)) return null;
   let bytes;
   try {
-    bytes = await fetchBytes(release.url, { fetch: options.fetch, maxBytes: MAX_ZIP_BYTES });
+    const limits = { fetch: options.fetch, maxBytes: MAX_ZIP_BYTES };
+    bytes = await downloadWithRetry(release.url, limits, options.wait);
     verifySha256(bytes, release.sha256, `${entry.id} ${release.version}`);
   } catch (err) {
     report.error(bytes ? "E202" : "E201", errorMessage(err));
