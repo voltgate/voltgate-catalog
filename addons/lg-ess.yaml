@@ -4,17 +4,15 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/lg-ess
 license: Apache-2.0
 channels:
   stable:
-    version: 2.3.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.3.1/lg-ess-2.3.1.zip
-    sha256: d75d1fde385c3e4d5e31d728782a517f3742445f86d3872384404145181c02d5
-    published: 2026-12-28
+    version: 2.4.0
+    url: https://github.com/voltgate/voltgate-addons/releases/download/lg-ess-v2.4.0/lg-ess-2.4.0.zip
+    sha256: 122f3d977b0f11edcaa5cc2f11bfe3484610796e0f4dadc517f409b08cde7cc5
+    published: 2027-01-01
     notes: >-
-      - Die Hilfe zu „Mindest-Ladestand (normal)“ erklärt jetzt, dass dieser
-      Wert bei Notstrom der
-        Vorrat für einen Stromausfall ist
-      - Die Hilfetexte nennen jetzt das kurze Aufwecken: Wechselt der Speicher
-      von „halten“ auf „normal“,
-        steht die Reserve etwa 10 Sekunden lang auf 100 % und das Netzladen ist an
-      - Antwortet das ESS nur sehr langsam, bricht voltgate die Anfrage nach 8
-      Sekunden ab. Ein Befehl
-        samt neuer Anmeldung dauert höchstens 12 Sekunden, danach kommt am ESS nichts mehr verspätet an
+      - Meldet beim LG ESS Home 8 und Home 10 drei Phasen an voltgate. Damit
+      rechnet voltgate die Last am
+        Netzanschluss beim Netzladen richtig
+      - Log bei „Debug“: zeigt, wann das ESS aus dem Netz lädt, und weitere
+      Einstellungen der Batterie.
+        Beim Start stehen Wechselrichter und Kapazität im Log
+      - Braucht voltgate 0.34.0
