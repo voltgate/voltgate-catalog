@@ -4,8 +4,9 @@ homepage: https://github.com/voltgate/voltgate-addons/tree/main/addons/forecast-
 license: Apache-2.0
 channels:
   stable:
-    version: 1.4.1
-    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.4.1/forecast-solar-1.4.1.zip
-    sha256: 869291c84859077e692725ed7124718fdd050405c85667936ba14ab48d27d469
-    published: 2026-12-29
-    notes: "- Braucht voltgate 0.27.0"
+    version: 1.4.2
+    url: https://github.com/voltgate/voltgate-addons/releases/download/forecast-solar-v1.4.2/forecast-solar-1.4.2.zip
+    sha256: c1b60ec70145e8314f865872d200b1996d5b61356f33a0aa94dec4797a4cedf7
+    published: 2027-01-02
+    notes: "- Übersicht → PV-Prognose: Die Linie „Prognose“ ist in der Legende jetzt
+      gestrichelt wie im Diagramm"
